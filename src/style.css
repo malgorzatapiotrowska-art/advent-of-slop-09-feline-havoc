@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #2a1018; overflow: hidden; }
+#scene { display: block; touch-action: manipulation; }
+.hud {
+  position: fixed; left: 12px; top: 12px; max-width: min(360px, calc(100vw - 24px));
+  padding: 12px 14px; border-radius: 14px;
+  background: rgba(42, 16, 24, 0.78); color: #fff6e6;
+  font: 14px/1.35 system-ui, sans-serif; backdrop-filter: blur(4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.hud h1 { margin: 0 0 4px; font: 900 26px/1.1 "Arial Black", system-ui, sans-serif; color: #ffb35c; letter-spacing: 0.5px; }
+.hint { margin: 0 0 8px; opacity: 0.85; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.stats b { color: #ffd76a; }
+.meter { margin: 8px 0; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.15); overflow: hidden; }
+.meter div { height: 100%; width: 0; background: linear-gradient(90deg, #ffd76a, #ff6a3d, #d81b3c); transition: width 0.3s; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  font: 700 13px system-ui, sans-serif; color: #2a1018; background: #ffd76a;
+  border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: #ffe79a; }
+#mute { background: rgba(255,255,255,0.18); color: #fff6e6; }
+button.urgent { animation: pulse 0.9s infinite alternate; background: #ff6a3d; color: #fff; }
+@keyframes pulse { to { transform: scale(1.08); } }
+@media (max-width: 600px) {
+  .hud { padding: 8px 10px; top: auto; bottom: 10px; }
+  .hud h1 { font-size: 20px; }
+  .hint { font-size: 12px; }
+}
